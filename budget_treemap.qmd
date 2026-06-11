@@ -1,0 +1,199 @@
+---
+title: "Untitled"
+format: html
+---
+
+```{r}
+library(odbc)
+library(DBI)
+library(dplyr)
+library(hiervis)
+setwd("S:/LCS/Teams/ECON/#STAFF/Thomas/19_Greenspan Portal")
+
+get_table <- function(table_name) {
+  con = dbConnect(odbc(), "Greenspan")
+  dbGetQuery(con, "USE Greenspan")
+  return_data = dbReadTable(con, Id(schema = "source", table = table_name), check.names = FALSE)
+  dbDisconnect(con)
+  return(return_data)
+}
+
+bb = get_table("jbc_general_fund_budget_line_items")
+```
+
+
+
+```{r}
+xtabs(amount ~ department, data = bb) |>
+    hiervis("sankey")
+```
+
+
+
+```{r}
+cl = list(
+  comp_base_pay = c("Personal Services"),
+  comp_health_life_dental = c("Health, Life, and Dental"),
+  comp_disability = c("Short-term Disability"),
+  comp_pera_liability = c("S.B. 06-235 Supplemental Amortization Equalization Disbursement",
+                    "S.B. 04-257 Amortization Equalization Disbursement",
+                    "Unfunded Liability Amortization Equalization Disbursement Payments"),
+  comp_salary_survey = c("Salary Survey"),
+  comp_pera_dd = c("PERA Direct Distribution"),
+  comp_shift_differential = c("Shift Differential"),
+  comp_famli_insurance = c("Paid Family and Medical Leave Insurance")
+)
+cc = unlist(cl)
+
+bb |>
+    filter(
+        line_item %in% cc,
+        fiscal_year %in% c("22-23")
+    ) |>
+    group_by(department) |>
+    summarise(total = sum(amount) / 1000000) |>
+    arrange(department) |>
+    print(n = 50)
+```
+
+```{r}
+bb |>
+    filter(
+        department %in% c("Human Services"),
+        fiscal_year %in% c("22-23")
+    ) |>
+    arrange(amount) |>
+    View()
+```
+
+```{r}
+library(dplyr)
+library(plotly)
+
+year = "25-26"
+
+n1 = bb |> filter(fiscal_year == year) |> select(department) |> unique() |>
+    transmute(
+        parents = "Total",
+        id = paste0("dept_", row_number()),
+        label = department,
+        value = 0
+    ) |> rbind(c("Total", "", "Total", 0)) |>
+        mutate(value = as.numeric(value))
+
+cc = left_join(filter(bb, fiscal_year == year), select(n1, -value), join_by(department == label))
+
+n2 = cc |> select(department, division, id) |> filter(!is.na(division)) |> unique() |>
+    transmute(
+        parents = id,
+        id = paste0("div_", row_number()),
+        label = division,
+        value = 0
+    )    
+
+cc = left_join(cc, transmute(n2, division = label, new_id = id, id = parents)) |>
+    mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL) 
+
+n3 = cc |> select(department, sub_division, id) |> filter(!is.na(sub_division)) |> unique() |>
+    transmute(
+        parents = id,
+        id = paste0("sub_", row_number()),
+        label = sub_division,
+        value = 0
+    )    
+
+cc = left_join(cc, transmute(n3, sub_division = label, new_id = id, id = parents)) |>
+    mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL)
+
+n4 = cc |> select(department, sub_sub_division, id) |> filter(!is.na(sub_sub_division)) |> unique() |>
+    transmute(
+        parents = id,
+        id = paste0("sub_sub_", row_number()),
+        label = sub_sub_division,
+        value = 0
+    )    
+
+cc = left_join(cc, transmute(n4, sub_sub_division = label, new_id = id, id = parents)) |>
+    mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL)
+
+n5 = cc |> select(department, sub_sub_sub_division, id) |> filter(!is.na(sub_sub_sub_division)) |> unique() |>
+    transmute(
+        parents = id,
+        id = paste0("sub_sub_sub_", row_number()),
+        label = sub_sub_sub_division,
+        value = 0
+    )    
+
+cc = left_join(cc, transmute(n5, sub_sub_sub_division = label, new_id = id, id = parents)) |>
+    mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL)
+
+n6 = cc |> transmute(
+    parents = id,
+    id = paste0("item_", row_number()),
+    label = line_item,
+    value = amount / 1000000
+)   
+
+nn = rbind(n1, n2, n3, n4, n5, n6) |>
+ mutate(value = as.numeric(value))
+
+```
+
+```{r}
+
+as_dollar <- function(x, digits = 0, plus = FALSE, million = TRUE){
+  sign = ifelse(x < 0, "-", ifelse(plus, "+", ""))
+  denom = ifelse(million, 1, 1)
+  x_new = formatC(abs(x/denom), digits = digits, big.mark = ",", format = "f")
+  out = paste0(sign, "$", x_new, ifelse(million, " million", ""))
+  out[is.na(x)] = "-"
+  billion = million & grepl(",", out)
+  out[billion] = gsub("mi", "bi", gsub(",", ".", out[billion]))
+  out
+}
+
+get_descendant_sum <- function(node_id, df) {
+  children <- df$id[df$parents == node_id]
+  if (length(children) == 0) {
+    # It's a leaf — return its own value
+    return(df$value[df$id == node_id])
+  } else {
+    return(sum(sapply(children, get_descendant_sum, df = df)))
+  }
+}
+
+mm <- nn %>%
+  rowwise() %>%
+  mutate(total = get_descendant_sum(id, nn)) %>%
+  ungroup() %>%
+  mutate(display_text = as_dollar(total))
+
+p = plot_ly(
+  data        = mm,
+  type        = "treemap",
+  labels      = ~label,
+  parents     = ~parents,
+  values      = ~value,
+  ids         = ~id,
+  branchvalues = "remainder", # parent = own value (0) + children
+  text        = ~display_text,
+  hovertemplate = paste(
+    "<b>%{label}</b><br>",
+    "%{text}<br>",
+    "%{percentParent:.1%} percent of parent<br>",
+    "%{percentRoot:.1%} percent of total<extra></extra>"
+  ),
+  maxdepth = 3   # show 3 levels at a time; click to drill deeper
+) %>%
+  layout(
+    title = list(
+      text = "Colorado 2025-26 General Fund Budget",
+      font = list(size = 20)
+    ),
+    margin = list(t = 40, l = 10, r = 10, b = 10)
+  )
+
+p
+#library(htmlwidgets)
+#saveWidget(p, "C:/Users/thomas_rosa/Downloads/budget_treemap.html", selfcontained = TRUE)
+```

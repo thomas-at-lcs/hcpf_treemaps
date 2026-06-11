@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>HCPF Budget Treemaps</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="hcpf_treemap_files/libs/clipboard/clipboard.min.js"></script>
+<script src="hcpf_treemap_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="hcpf_treemap_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="hcpf_treemap_files/libs/quarto-html/popper.min.js"></script>
+<script src="hcpf_treemap_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="hcpf_treemap_files/libs/quarto-html/anchor.min.js"></script>
+<link href="hcpf_treemap_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="hcpf_treemap_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="hcpf_treemap_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="hcpf_treemap_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="hcpf_treemap_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="hcpf_treemap_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="hcpf_treemap_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="hcpf_treemap_files/libs/plotly-binding-4.11.0/plotly.js"></script>
+
+<script src="hcpf_treemap_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="hcpf_treemap_files/libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="hcpf_treemap_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="hcpf_treemap_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="hcpf_treemap_files/libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="hcpf_treemap_files/libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div class="page-layout-custom">  
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">HCPF Budget Treemaps</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+  .page-layout-custom {
+    max-width: 95% !important;
+    margin: 0 auto !important;
+  }
+
+    .cell-output-display {
+    height: 90vh;
+  }
+  .cell-output-display .plotly {
+    height: 95% !important;
+  }
+</style>
+<div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">General Fund</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">All fund sources</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-153faeed15e4a309879a" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-153faeed15e4a309879a">{"x":{"visdat":{"82c47f1f558e":["function () ","plotlyVisDat"]},"cur_data":"82c47f1f558e","attrs":{"82c47f1f558e":{"labels":{},"parents":{},"values":{},"ids":{},"branchvalues":"remainder","text":{},"hovertemplate":"<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","maxdepth":3,"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"treemap"}},"layout":{"margin":{"b":10,"l":10,"t":40,"r":10},"title":{"text":"Colorado 2025-26 HCPF Budget <br><sup>General Fund only<\/sup>","font":{"size":20}},"autosize":true,"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"labels":["Health Care Policy and Financing","Behavioral Health Community Programs","Executive Director's Office","Indigent Care Program","Medical Services Premiums","Office of Community Living","Other Medical Services","Transfers to Other State Department Medicaid-Funded Programs","Eligibility Determinations and Client Services","General Administration","Information Technology Contracts and Projects","Provider Audits and Services","Recoveries and Recoupment Contract Costs","Utilization and Quality Review Contracts","Division for Individuals with Intellectual and Developmental Disabilities","Corrections","Early Childhood","Education","Human Services","Local Affairs","Public Health and Environment","Regulatory Agencies","Administrative Costs","Medicaid Programs","State-only Programs","Behavioral Health Administration","Executive Director's Office","Office of Adults, Aging, and Disability Services","Office of Behavioral Health","Office of Children, Youth, and Families","Office of Economic Security","Other","Behavioral Health Capitation Payments","Behavioral Health Fee-for-service Payments","Administrative Case Management","Contracts for Special Eligibility Determinations","County Administration","Customer Outreach","Eligibility Overflow Processing Center","Non-emergent Medical Transportation Broker","Returned Mail Processing","Work Number Verification","Administrative Law Judge Services","CORE Operations","General Professional Services and Special Projects","Health, Life, and Dental","Leased Space","Legal Services","Operating Expenses","PERA Direct Distribution","Paid Family and Medical Leave Insurance","Payment to Risk Management and Property Funds","Payments to OIT","Personal Services","Salary Survey","Short-term Disability","Step Pay","Unfunded Liability Amortization Equalization Disbursement Payments","Worker's Compensation","All-Payer Claims Database","Colorado Benefits Management Systems, Health Care and Economic Security Staff Development Center","Colorado Benefits Management Systems, Operating and Contract Expenses","Medicaid Management Information System Maintenance and Projects","Office of eHealth Innovations Operations","Professional Audit Contracts","Third-Party Liability Cost Avoidance Contract","Professional Service Contracts","Children's Basic Health Plan Medical and Dental Costs","Pediatric Specialty Hospital","Medical and Long-Term Care Services for Medicaid Eligible Individuals","Community and Contract Management System","Operating Expenses","Personal Services","Support Level Administration","Adult Comprehensive Waiver Services","Adult Supported Living Waiver Services","Case Management for People with IDD","Children's Extensive Support Services","Children's Habilitation Residential Program","Family Support Services Program","Preventive Dental Hygiene","State Supported Living Services","State Supported Living Services Case Management","Abortion care","Commission on Family Medicine Residency Training Programs","Health Benefits for Children Lacking Access Due to Immigration","Medicare Modernization Act State Contribution Payment","Public School Health Services Contract Administration","Reproductive Health Care for Individuals Not Eligible for Medicaid","Senior Dental Program","Telehealth Remote Monitoring Grant Program","Reentry Services","Early Intervention","Public School Health Services","Children and Youth Mental Health Treatment Act","Community Behavioral Health Administration","Executive Director's Office","Administration","Community Services for the Elderly","Regional Centers for People with Developmental Disabilities","Mental Health Institutes","Mental Health Transitional Living Homes","Child Welfare Administration","Child Welfare Services","Division of Youth Services","Health-Related Social Needs","Reentry Services","Administration","Systemic Alien Verification for Eligibility","Department of Human Services Indirect Cost Assessment","Health-Related Social Needs","Home Modifications Benefit Administration","Host Home Regulation","Facilty Survey and Certification","Prenatal Statistical Information","Nurse Aide Certification","Sunset Reviews"],"parents":["","dept_1","dept_1","dept_1","dept_1","dept_1","dept_1","dept_1","div_2","div_2","div_2","div_2","div_2","div_2","div_5","div_7","div_7","div_7","div_7","div_7","div_7","div_7","sub_7","sub_7","sub_7","sub_11","sub_11","sub_11","sub_11","sub_11","sub_11","sub_11","div_1","div_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_3","sub_3","sub_3","sub_3","sub_3","sub_4","sub_5","sub_6","div_3","div_3","div_4","sub_sub_1","sub_sub_1","sub_sub_1","sub_sub_1","sub_sub_2","sub_sub_2","sub_sub_2","sub_sub_2","sub_sub_2","sub_sub_3","sub_sub_3","sub_sub_3","sub_sub_3","div_6","div_6","div_6","div_6","div_6","div_6","div_6","div_6","sub_8","sub_9","sub_10","sub_sub_4","sub_sub_4","sub_sub_5","sub_sub_6","sub_sub_6","sub_sub_6","sub_sub_7","sub_sub_7","sub_sub_8","sub_sub_8","sub_sub_8","sub_sub_8","sub_sub_8","sub_sub_9","sub_sub_9","sub_sub_10","sub_12","sub_12","sub_12","sub_13","sub_13","sub_14","sub_14"],"values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,365.45731899999998,3.300154,0.43487199999999998,2.0366149999999998,21.338324,1.1410899999999999,0.31393799999999999,1.18502,0.97913499999999998,1.8693979999999999,0.883077,0.014538000000000001,17.446943999999998,5.5002139999999997,1.4825619999999999,0.87950799999999996,1.3626769999999999,0.66331700000000005,0.152639,0.091378000000000001,6.7786660000000003,29.519549000000001,0.93106900000000004,0.023800999999999999,0.058369999999999998,3.391947,0.093242000000000005,3.5410680000000001,0.693353,12.909380000000001,14.972432,2.411251,1.8454010000000001,1.8728009999999999,9.8703719999999997,44.948175999999997,4.865335,4017.7518700000001,0.089361999999999997,0.164636,1.8584799999999999,0.028920000000000001,480.73251199999999,43.030347999999996,79.766289,84.338250000000002,20.185175000000001,11.315225,0.071506,5.3187319999999998,5.1830559999999997,2.9287999999999998,3.0993499999999998,79.582265000000007,257.59947199999999,1,2.61449,3.46251,0.5,3.7509939999999999,2.970056,0.10413500000000001,0.068839999999999998,0.46342100000000003,9.1022639999999999,0.25178099999999998,0.50090000000000001,27.99127,5.507466,2.582516,0.14562700000000001,7.1916149999999996,0.37939400000000001,0.76154900000000003,0.056235,0.072179999999999994,0.058402999999999997,12.261734000000001,7.622681,0.156941,0.16278899999999999,3.8614489999999999,0.0030980000000000001,0.147369,0.0018749999999999999],"ids":["dept_1","div_1","div_2","div_3","div_4","div_5","div_6","div_7","sub_1","sub_2","sub_3","sub_4","sub_5","sub_6","sub_7","sub_8","sub_9","sub_10","sub_11","sub_12","sub_13","sub_14","sub_sub_1","sub_sub_2","sub_sub_3","sub_sub_4","sub_sub_5","sub_sub_6","sub_sub_7","sub_sub_8","sub_sub_9","sub_sub_10","item_1","item_2","item_3","item_4","item_5","item_6","item_7","item_8","item_9","item_10","item_11","item_12","item_13","item_14","item_15","item_16","item_17","item_18","item_19","item_20","item_21","item_22","item_23","item_24","item_25","item_26","item_27","item_28","item_29","item_30","item_31","item_32","item_33","item_34","item_35","item_36","item_37","item_38","item_39","item_40","item_41","item_42","item_43","item_44","item_45","item_46","item_47","item_48","item_49","item_50","item_51","item_52","item_53","item_54","item_55","item_56","item_57","item_58","item_59","item_60","item_61","item_62","item_63","item_64","item_65","item_66","item_67","item_68","item_69","item_70","item_71","item_72","item_73","item_74","item_75","item_76","item_77","item_78","item_79","item_80","item_81","item_82","item_83","item_84","item_85"],"branchvalues":"remainder","text":["$5.752 billion","$369 million","$147 million","$50 million","$4.018 billion","$732 million","$351 million","$86 million","$29 million","$69 million","$35 million","$2 million","$2 million","$10 million","$732 million","$4 million","$3 million","$0 million","$67 million","$8 million","$4 million","$0 million","$2 million","$708 million","$22 million","$1 million","$9 million","$29 million","$8 million","$9 million","$0 million","$12 million","$365 million","$3 million","$0 million","$2 million","$21 million","$1 million","$0 million","$1 million","$1 million","$2 million","$1 million","$0 million","$17 million","$6 million","$1 million","$1 million","$1 million","$1 million","$0 million","$0 million","$7 million","$30 million","$1 million","$0 million","$0 million","$3 million","$0 million","$4 million","$1 million","$13 million","$15 million","$2 million","$2 million","$2 million","$10 million","$45 million","$5 million","$4.018 billion","$0 million","$0 million","$2 million","$0 million","$481 million","$43 million","$80 million","$84 million","$20 million","$11 million","$0 million","$5 million","$5 million","$3 million","$3 million","$80 million","$258 million","$1 million","$3 million","$3 million","$0 million","$4 million","$3 million","$0 million","$0 million","$0 million","$9 million","$0 million","$1 million","$28 million","$6 million","$3 million","$0 million","$7 million","$0 million","$1 million","$0 million","$0 million","$0 million","$12 million","$8 million","$0 million","$0 million","$4 million","$0 million","$0 million","$0 million"],"hovertemplate":["<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>"],"maxdepth":3,"type":"treemap","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(255,255,255,1)"}},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-8b6545ff501c496d1068" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-8b6545ff501c496d1068">{"x":{"visdat":{"82c448333e26":["function () ","plotlyVisDat"]},"cur_data":"82c448333e26","attrs":{"82c448333e26":{"labels":{},"parents":{},"values":{},"ids":{},"branchvalues":"remainder","text":{},"hovertemplate":"<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","maxdepth":3,"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"treemap"}},"layout":{"margin":{"b":10,"l":10,"t":40,"r":10},"title":{"text":"Colorado 2025-26 HCPF Budget <br><sup>All fund sources<\/sup>","font":{"size":20}},"autosize":true,"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"labels":["Health Care Policy and Financing","Behavioral Health Community Programs","Executive Director's Office","Indigent Care Program","Medical Services Premiums","Office of Community Living","Other Medical Services","Transfers to Other State Department Medicaid-Funded Programs","Eligibility Determinations and Client Services","General Administration","Indirect Cost Assessment","Information Technology Contracts and Projects","Provider Audits and Services","Recoveries and Recoupment Contract Costs","Utilization and Quality Review Contracts","Division for Individuals with Intellectual and Developmental Disabilities","Corrections","Early Childhood","Education","Human Services","Local Affairs","Public Health and Environment","Regulatory Agencies","Revenue","Administrative Costs","Medicaid Programs","State-only Programs","Behavioral Health Administration","Executive Director's Office","Office of Adults, Aging, and Disability Services","Office of Behavioral Health","Office of Children, Youth, and Families","Office of Economic Security","Other","Behavioral Health Capitation Payments","Behavioral Health Fee-for-service Payments","Administrative Case Management","Centralized Eligibility Vendor Contract Project","Connect for Health Colorado Eligibility Determination","Contracts for Special Eligibility Determinations","County Administration","Customer Outreach","Eligibility Overflow Processing Center","Medical Assistance Sites","Non-emergent Medical Transportation Broker","Returned Mail Processing","Work Number Verification","Administrative Law Judge Services","CORE Operations","General Professional Services and Special Projects","Health, Life, and Dental","Leased Space","Legal Services","Operating Expenses","PERA Direct Distribution","Paid Family and Medical Leave Insurance","Payment to Risk Management and Property Funds","Payments to OIT","Personal Services","Salary Survey","Short-term Disability","Step Pay","Unfunded Liability Amortization Equalization Disbursement Payments","Worker's Compensation","Indirect Cost Assessment","All-Payer Claims Database","Colorado Benefits Management Systems, Health Care and Economic Security Staff Development Center","Colorado Benefits Management Systems, Operating and Contract Expenses","Medicaid Management Information System Maintenance and Projects","Office of eHealth Innovations Operations","Professional Audit Contracts","Estate Recovery","Third-Party Liability Cost Avoidance Contract","Professional Service Contracts","Children's Basic Health Plan Administration","Children's Basic Health Plan Medical and Dental Costs","Pediatric Specialty Hospital","Primary Care Fund","Safety Net Provider Payments","Medical and Long-Term Care Services for Medicaid Eligible Individuals","Community and Contract Management System","Operating Expenses","Personal Services","Support Level Administration","Adult Comprehensive Waiver Services","Adult Supported Living Waiver Services","Case Management for People with IDD","Children's Extensive Support Services","Children's Habilitation Residential Program","Family Support Services Program","Preventive Dental Hygiene","State Supported Living Services","State Supported Living Services Case Management","Abortion care","Commission on Family Medicine Residency Training Programs","Health Benefits for Children Lacking Access Due to Immigration","Medicare Modernization Act State Contribution Payment","Public School Health Services","Public School Health Services Contract Administration","Reproductive Health Care for Individuals Not Eligible for Medicaid","Senior Dental Program","Telehealth Remote Monitoring Grant Program","Administration","Reentry Services","Early Intervention","Public School Health Services","Children and Youth Mental Health Treatment Act","Community Behavioral Health Administration","Executive Director's Office","Administration","Community Services for the Elderly","Regional Centers for People with Developmental Disabilities","Mental Health Institutes","Mental Health Transitional Living Homes","Child Welfare Administration","Child Welfare Services","Division of Youth Services","Health-Related Social Needs","Reentry Services","Administration","Systemic Alien Verification for Eligibility","Department of Human Services Indirect Cost Assessment","Administration","Health-Related Social Needs","Home Modifications Benefit Administration","Host Home Regulation","Facilty Survey and Certification","Prenatal Statistical Information","Nurse Aide Certification","Sunset Reviews","Hospital Tax Exemptions"],"parents":["","dept_1","dept_1","dept_1","dept_1","dept_1","dept_1","dept_1","div_2","div_2","div_2","div_2","div_2","div_2","div_2","div_5","div_7","div_7","div_7","div_7","div_7","div_7","div_7","div_7","sub_8","sub_8","sub_8","sub_12","sub_12","sub_12","sub_12","sub_12","sub_12","sub_12","div_1","div_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_1","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_2","sub_3","sub_4","sub_4","sub_4","sub_4","sub_4","sub_5","sub_6","sub_6","sub_7","div_3","div_3","div_3","div_3","div_3","div_4","sub_sub_1","sub_sub_1","sub_sub_1","sub_sub_1","sub_sub_2","sub_sub_2","sub_sub_2","sub_sub_2","sub_sub_2","sub_sub_3","sub_sub_3","sub_sub_3","sub_sub_3","div_6","div_6","div_6","div_6","div_6","div_6","div_6","div_6","div_6","sub_9","sub_9","sub_10","sub_11","sub_sub_4","sub_sub_4","sub_sub_5","sub_sub_6","sub_sub_6","sub_sub_6","sub_sub_7","sub_sub_7","sub_sub_8","sub_sub_8","sub_sub_8","sub_sub_8","sub_sub_8","sub_sub_9","sub_sub_9","sub_sub_10","sub_13","sub_13","sub_13","sub_13","sub_14","sub_14","sub_15","sub_15","sub_16"],"values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1441.274341,12.919886999999999,0.86974399999999996,5.2060459999999997,6.1796899999999999,6.1158320000000002,104.51562199999999,2.8718490000000001,1.7424459999999999,1.128984,3.160053,3.0472160000000001,10.375683,2.2910900000000001,0.032954999999999998,43.894528000000001,12.31822,3.3878189999999999,2.2919649999999998,3.1852390000000002,1.519612,0.35130099999999997,0.261627,14.36328,70.466696999999996,2.1328610000000001,0.051171000000000001,0.14047399999999999,7.5698090000000002,0.21135200000000001,0.60371300000000006,8.9330929999999995,1.7943370000000001,97.734859,97.737752999999998,8.0516380000000005,4.0828369999999996,0.58292100000000002,4.686045,35.550601999999998,2.511863,222.76191299999999,13.455012,17.254878000000001,113.305154,12519.9864,0.13747999999999999,0.28150999999999998,3.4696129999999998,0.058095000000000001,963.05053599999997,97.975899999999996,164.93977000000001,168.64907199999999,40.371678000000003,11.315225,0.071506,5.3187319999999998,5.1830559999999997,2.9287999999999998,9.4901700000000009,79.582265000000007,257.59947199999999,93.725628,2,2.61449,3.46251,0.5,0.27704000000000001,6.5177269999999998,5.9401109999999999,0.20826900000000001,0.13768,0.92684299999999997,18.223517000000001,0.50356199999999995,1.0018,57.871442000000002,11.014932999999999,5.1650320000000001,0.352543,14.383229999999999,0.75878500000000004,1.142323,0.084351999999999996,0.19217999999999999,0.11680400000000001,24.523468000000001,0.11255,12.900408000000001,0.31388100000000002,0.32557799999999998,9.2797040000000006,0.0061960000000000001,0.32404100000000002,0.0037499999999999999,0.050000000000000003],"ids":["dept_1","div_1","div_2","div_3","div_4","div_5","div_6","div_7","sub_1","sub_2","sub_3","sub_4","sub_5","sub_6","sub_7","sub_8","sub_9","sub_10","sub_11","sub_12","sub_13","sub_14","sub_15","sub_16","sub_sub_1","sub_sub_2","sub_sub_3","sub_sub_4","sub_sub_5","sub_sub_6","sub_sub_7","sub_sub_8","sub_sub_9","sub_sub_10","item_1","item_2","item_3","item_4","item_5","item_6","item_7","item_8","item_9","item_10","item_11","item_12","item_13","item_14","item_15","item_16","item_17","item_18","item_19","item_20","item_21","item_22","item_23","item_24","item_25","item_26","item_27","item_28","item_29","item_30","item_31","item_32","item_33","item_34","item_35","item_36","item_37","item_38","item_39","item_40","item_41","item_42","item_43","item_44","item_45","item_46","item_47","item_48","item_49","item_50","item_51","item_52","item_53","item_54","item_55","item_56","item_57","item_58","item_59","item_60","item_61","item_62","item_63","item_64","item_65","item_66","item_67","item_68","item_69","item_70","item_71","item_72","item_73","item_74","item_75","item_76","item_77","item_78","item_79","item_80","item_81","item_82","item_83","item_84","item_85","item_86","item_87","item_88","item_89","item_90","item_91","item_92","item_93","item_94","item_95","item_96","item_97"],"branchvalues":"remainder","text":["$16.998 billion","$1.454 billion","$569 million","$369 million","$12.520 billion","$1.461 billion","$452 million","$173 million","$145 million","$164 million","$1 million","$214 million","$4 million","$5 million","$36 million","$1.461 billion","$7 million","$6 million","$0 million","$136 million","$14 million","$9 million","$0 million","$0 million","$4 million","$1.435 billion","$22 million","$1 million","$18 million","$59 million","$16 million","$17 million","$0 million","$25 million","$1.441 billion","$13 million","$1 million","$5 million","$6 million","$6 million","$105 million","$3 million","$2 million","$1 million","$3 million","$3 million","$10 million","$2 million","$0 million","$44 million","$12 million","$3 million","$2 million","$3 million","$2 million","$0 million","$0 million","$14 million","$70 million","$2 million","$0 million","$0 million","$8 million","$0 million","$1 million","$9 million","$2 million","$98 million","$98 million","$8 million","$4 million","$1 million","$5 million","$36 million","$3 million","$223 million","$13 million","$17 million","$113 million","$12.520 billion","$0 million","$0 million","$3 million","$0 million","$963 million","$98 million","$165 million","$169 million","$40 million","$11 million","$0 million","$5 million","$5 million","$3 million","$9 million","$80 million","$258 million","$94 million","$2 million","$3 million","$3 million","$0 million","$0 million","$7 million","$6 million","$0 million","$0 million","$1 million","$18 million","$1 million","$1 million","$58 million","$11 million","$5 million","$0 million","$14 million","$1 million","$1 million","$0 million","$0 million","$0 million","$25 million","$0 million","$13 million","$0 million","$0 million","$9 million","$0 million","$0 million","$0 million","$0 million"],"hovertemplate":["<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>","<b>%{label}<\/b><br> %{text}<br> %{percentParent:.1%} percent of parent<br> %{percentRoot:.1%} percent of total<extra><\/extra>"],"maxdepth":3,"type":"treemap","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(255,255,255,1)"}},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /container fluid -->
+
+
+
+
+</body></html>

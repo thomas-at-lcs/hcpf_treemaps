@@ -1,0 +1,224 @@
+---
+title: "HCPF Budget Treemaps"
+format:
+  html:
+    page-layout: custom
+execute:
+  echo: false
+  output: false
+---
+
+```{r}
+library(dplyr)
+library(hiervis)
+library(readr)
+
+path = "historical budget data/25 26 all fund sources/"
+tab1 = read_csv(paste0(path, "Line Item Fund Source Detail (25 26 FF).csv"))
+tab2 = read_csv(paste0(path, "Line Item Fund Source Detail (25 26 GF).csv"))
+tab3 = read_csv(paste0(path, "Line Item Fund Source Detail (25 26 RF).csv"))
+tab4 = read_csv(paste0(path, "Line Item Fund Source Detail (25 26 CF HCPF only).csv"))
+
+
+bb = rbind(tab1, tab2, tab3) |> #, tab4) 
+    transmute(
+        department = Textbox9,
+        division = Textbox22,
+        sub_division = Textbox24,
+        sub_sub_division = Textbox13,
+        sub_sub_sub_division = Textbox26,
+        line_item = Textbox28,
+        fund_type = FundType_ID1,
+        #old_amount = Textbox15,
+        amount = as.numeric(gsub("\\(", "-", gsub(",|\\)", "", Textbox15)))
+    ) |> 
+    filter(
+        !is.na(amount),
+        amount != 0
+    ) |>
+    mutate(fiscal_year = "25-26",
+        line_item = sub("Health Benefits for Colorado Children and Pregnant Persons", 
+                        "Health Benefits for Children Lacking Access Due to Immigration", line_item)
+    )
+```
+
+```{r}
+make_treemap_data <- function(bb) {
+    bbb = bb |>  filter(department == "Health Care Policy and Financing") |>
+        group_by(across(-c(fund_type, amount))) |>
+        summarise(amount = sum(amount)) |> 
+        ungroup()
+
+    n1 = bbb |> select(department) |> unique() |>
+        transmute(
+            parents = "Total",
+            id = paste0("dept_", row_number()),
+            label = department,
+            value = 0
+        ) |> rbind(c("Total", "", "Total", 0)) |>
+            mutate(value = as.numeric(value))
+
+    cc = left_join(bbb, select(n1, -value), join_by(department == label))
+
+    n2 = cc |> select(department, division, id) |> filter(!is.na(division)) |> unique() |>
+        transmute(
+            parents = id,
+            id = paste0("div_", row_number()),
+            label = division,
+            value = 0
+        )    
+
+    cc = left_join(cc, transmute(n2, division = label, new_id = id, id = parents)) |>
+        mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL) 
+
+    n3 = cc |> select(department, sub_division, id) |> filter(!is.na(sub_division)) |> unique() |>
+        transmute(
+            parents = id,
+            id = paste0("sub_", row_number()),
+            label = sub_division,
+            value = 0
+        )    
+
+    cc = left_join(cc, transmute(n3, sub_division = label, new_id = id, id = parents)) |>
+        mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL)
+
+    n4 = cc |> select(department, sub_sub_division, id) |> filter(!is.na(sub_sub_division)) |> unique() |>
+        transmute(
+            parents = id,
+            id = paste0("sub_sub_", row_number()),
+            label = sub_sub_division,
+            value = 0
+        )    
+
+    cc = left_join(cc, transmute(n4, sub_sub_division = label, new_id = id, id = parents)) |>
+        mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL)
+
+    n5 = cc |> select(department, sub_sub_sub_division, id) |> filter(!is.na(sub_sub_sub_division)) |> unique() |>
+        transmute(
+            parents = id,
+            id = paste0("sub_sub_sub_", row_number()),
+            label = sub_sub_sub_division,
+            value = 0
+        )    
+
+    cc = left_join(cc, transmute(n5, sub_sub_sub_division = label, new_id = id, id = parents)) |>
+        mutate(id = if_else(!is.na(new_id), new_id, id), new_id = NULL)
+
+    n6 = cc |> transmute(
+        parents = id,
+        id = paste0("item_", row_number()),
+        label = line_item,
+        value = amount / 1000000
+    )   
+
+    rbind(c("", "dept_1", "Health Care Policy and Financing", 0), n2, n3, n4, n5, n6) |>
+        mutate(value = as.numeric(value))
+}
+```
+
+```{r}
+year = "25-26"
+# filter data down
+gf = bb |> 
+    filter(grepl("^GF", fund_type)) |>
+    make_treemap_data()
+tf = bb |> 
+    make_treemap_data()
+```
+
+```{r}
+library(plotly)
+
+as_dollar <- function(x, digits = 0, plus = FALSE, million = TRUE){
+  sign = ifelse(x < 0, "-", ifelse(plus, "+", ""))
+  denom = ifelse(million, 1, 1)
+  x_new = formatC(abs(x/denom), digits = digits, big.mark = ",", format = "f")
+  out = paste0(sign, "$", x_new, ifelse(million, " million", ""))
+  out[is.na(x)] = "-"
+  billion = million & grepl(",", out)
+  out[billion] = gsub("mi", "bi", gsub(",", ".", out[billion]))
+  out
+}
+
+get_descendant_sum <- function(node_id, df) {
+  children <- df$id[df$parents == node_id]
+  if (length(children) == 0) {
+    # It's a leaf — return its own value
+    return(df$value[df$id == node_id])
+  } else {
+    return(sum(sapply(children, get_descendant_sum, df = df)))
+  }
+}
+
+make_treemap <- function(nn, subtitle = "") {
+    mm <- nn %>%
+    rowwise() %>%
+    mutate(total = get_descendant_sum(id, nn)) %>%
+    ungroup() %>%
+    mutate(display_text = as_dollar(total))
+    plot_ly(
+        data        = mm,
+        type        = "treemap",
+        labels      = ~label,
+        parents     = ~parents,
+        values      = ~value,
+        ids         = ~id,
+        branchvalues = "remainder", # parent = own value (0) + children
+        text        = ~display_text,
+        hovertemplate = paste(
+            "<b>%{label}</b><br>",
+            "%{text}<br>",
+            "%{percentParent:.1%} percent of parent<br>",
+            "%{percentRoot:.1%} percent of total<extra></extra>"
+        ),
+        maxdepth = 3   # show 3 levels at a time; click to drill deeper
+    ) %>%
+    layout(
+        title = list(
+            text = paste0("Colorado 2025-26 HCPF Budget <br><sup>", subtitle, "</sup>"),
+            font = list(size = 20)
+        ),
+        margin = list(t = 40, l = 10, r = 10, b = 10),
+        height = NULL,         # NULL lets autosize take over
+        autosize = TRUE
+    )
+}
+
+# library(htmlwidgets)
+# saveWidget(p, "C:/Users/thomas_rosa/Downloads/hcpf_treemap_25_26.html", selfcontained = TRUE)
+```
+
+```{=html}
+<style>
+  .page-layout-custom {
+    max-width: 95% !important;
+    margin: 0 auto !important;
+  }
+
+    .cell-output-display {
+    height: 90vh;
+  }
+  .cell-output-display .plotly {
+    height: 95% !important;
+  }
+</style>
+```
+
+::: {.panel-tabset}
+
+## General Fund
+
+```{r}
+#| output: true
+make_treemap(gf, subtitle = "General Fund only")
+```
+
+
+## All fund sources
+
+```{r}
+#| output: true
+make_treemap(tf, subtitle = "All fund sources")
+```
+
+:::
